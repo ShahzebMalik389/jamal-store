@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { API_BASE_URL } from "../../../Src/lib/api";
 
 interface Customer {
   _id: string;
@@ -46,7 +47,7 @@ export default function CustomersPage() {
     const fetchCustomers = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5001/api/admin/customers",
+          `${API_BASE_URL}/api/admin/customers`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -11,6 +11,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { API_BASE_URL } from "../../../Src/lib/api";
 
 interface SoldProduct {
   name: string;
@@ -39,7 +40,7 @@ export default function SoldProductsPage() {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5001/api/admin/sold-products",
+          `${API_BASE_URL}/api/admin/sold-products`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

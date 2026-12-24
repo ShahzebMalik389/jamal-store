@@ -6,6 +6,7 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Mail, Lock, ArrowRight, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../app/context/AuthContext";
+import { API_BASE_URL } from "../../Src/lib/api";
 
 function LoginForm() {
   const [email, setEmail] = useState("");
@@ -20,7 +21,7 @@ function LoginForm() {
 
     try {
       const response = await fetch(
-        "http://localhost:5001/api/auth/login",
+        `${API_BASE_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {

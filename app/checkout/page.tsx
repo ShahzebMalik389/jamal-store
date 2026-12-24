@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { clearCart } from "../../Src/ReduxStore/cartSlice";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { API_BASE_URL } from "../../Src/lib/api";
 
 export default function CheckoutPage() {
   const [phone, setPhone] = useState("");
@@ -69,7 +70,7 @@ export default function CheckoutPage() {
 
     try {
       const response = await fetch(
-        "http://localhost:5001/api/orders",
+        `${API_BASE_URL}/api/orders`,
         {
           method: "POST",
           headers: {
