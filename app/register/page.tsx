@@ -12,6 +12,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
+import { API_BASE_URL } from "../../Src/lib/api";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -31,7 +32,7 @@ export default function RegisterPage() {
 
     try {
       const response = await fetch(
-        "http://localhost:5001/api/auth/register",
+        `${API_BASE_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {

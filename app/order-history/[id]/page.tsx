@@ -11,6 +11,7 @@ import {
   Truck,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { API_BASE_URL } from "../../../Src/lib/api";
 
 interface Order {
   id: string;
@@ -60,7 +61,7 @@ export default function OrderDetails() {
         setError("");
 
         const response = await fetch(
-          `http://localhost:5001/api/orders/${orderId}`,
+          `${API_BASE_URL}/api/orders/${orderId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

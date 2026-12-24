@@ -19,6 +19,7 @@ import {
   ImageIcon,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { API_BASE_URL } from "../../../Src/lib/api";
 
 interface Product {
   _id: string;
@@ -64,7 +65,7 @@ export default function AdminProductsPage() {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5001/api/products"
+          `${API_BASE_URL}/api/products`
         );
 
         if (!response.ok) {
@@ -111,7 +112,7 @@ export default function AdminProductsPage() {
 
     try {
       const response = await fetch(
-        "http://localhost:5001/api/products",
+        `${API_BASE_URL}/api/products`,
         {
           method: "POST",
           headers: {
@@ -175,7 +176,7 @@ export default function AdminProductsPage() {
 
     try {
       const response = await fetch(
-        `http://localhost:5001/api/products/${editingProduct._id}`,
+        `${API_BASE_URL}/api/products/${editingProduct._id}`,
         {
           method: "PUT",
           headers: {
@@ -241,7 +242,7 @@ export default function AdminProductsPage() {
 
     try {
       const response = await fetch(
-        `http://localhost:5001/api/products/${id}`,
+        `${API_BASE_URL}/api/products/${id}`,
         {
           method: "DELETE",
           headers: {

@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { API_BASE_URL } from "../../Src/lib/api";
 
 interface Order {
   id: string;
@@ -59,7 +60,7 @@ export default function OrderHistory() {
         setLoading(true);
 
         const response = await fetch(
-          "http://localhost:5001/api/orders/my-orders",
+          `${API_BASE_URL}/api/orders/my-orders`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

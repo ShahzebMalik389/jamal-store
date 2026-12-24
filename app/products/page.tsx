@@ -21,6 +21,7 @@ import {
   addToWishlist,
   removeFromWishlist,
 } from "../../Src/ReduxStore/wishlistSlice";
+import { API_BASE_URL } from "../../Src/lib/api";
 
 interface Product {
   _id: string;
@@ -31,10 +32,6 @@ interface Product {
   description: string;
   stock: number;
 }
-
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ||
-  "http://localhost:5001";
 
 export default function ProductsPage() {
   const dispatch = useAppDispatch();

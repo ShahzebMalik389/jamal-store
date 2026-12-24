@@ -14,6 +14,7 @@ import {
   Loader2,
   ClipboardList,
 } from "lucide-react";
+import { API_BASE_URL } from "../../../Src/lib/api";
 
 interface Order {
   _id: string;
@@ -56,7 +57,7 @@ export default function AdminOrdersPage() {
     const fetchOrders = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5001/api/orders/admin/all-orders",
+          `${API_BASE_URL}/api/orders/admin/all-orders`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -91,7 +92,7 @@ export default function AdminOrdersPage() {
 
     try {
       const response = await fetch(
-        `http://localhost:5001/api/orders/admin/update-status/${orderId}`,
+        `${API_BASE_URL}/api/orders/admin/update-status/${orderId}`,
         {
           method: "PUT",
           headers: {

@@ -12,6 +12,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { API_BASE_URL } from "../../../Src/lib/api";
 
 interface Order {
   _id: string;
@@ -42,7 +43,7 @@ export default function SalesPage() {
     const fetchOrders = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5001/api/orders/admin/all-orders",
+          `${API_BASE_URL}/api/orders/admin/all-orders`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
